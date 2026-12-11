@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%235145e5'/%3E%3Ctext x='50' y='72' font-size='70' text-anchor='middle' fill='white' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customers | ChurnIQ</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="customers.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                <span>Churn<span class="logo-light">IQ</span></span>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav>
+                <a href="index.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="customers.html" class="nav-link active">
+                    <span>♙</span> Customers
+                </a>
+
+                <a href="prediction.html" class="nav-link">
+                    <span>◈</span> Churn Prediction
+                </a>
+
+                <a href="segments.html" class="nav-link">
+                    <span>◉</span> Segmentation
+                </a>
+
+                <a href="insights.html" class="nav-link">
+                    <span>⌁</span> Insights
+                </a>
+            </nav>
+
+            <p class="menu-heading second-heading">MANAGEMENT</p>
+
+            <nav>
+                <a href="reports.html" class="nav-link">
+                    <span>▤</span> Reports
+                </a>
+
+                <a href="settings.html" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">AD</div>
+
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                    <span class="dots">•••</span>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <h2>Customer Analysis</h2>
+                    <p>Manage and analyze your customer information.</p>
+                </div>
+
+                <div class="header-actions">
+                    <div class="date-display" id="currentDate"></div>
+
+                    <button class="export-btn" id="exportBtn">
+                        ↓ Export Customers
+                    </button>
+                </div>
+
+            </header>
+
+
+            <!-- CUSTOMER STATISTICS -->
+            <section class="customer-stats">
+
+                <div class="customer-stat-card">
+                    <div class="customer-stat-icon blue">♙</div>
+                    <p>Total Customers</p>
+                    <h2>5,240</h2>
+                    <small>All registered customers</small>
+                </div>
+
+                <div class="customer-stat-card">
+                    <div class="customer-stat-icon green">✓</div>
+                    <p>Active Customers</p>
+                    <h2>4,276</h2>
+                    <small>81.6% of total customers</small>
+                </div>
+
+                <div class="customer-stat-card">
+                    <div class="customer-stat-icon red">⚠</div>
+                    <p>At Risk Customers</p>
+                    <h2>342</h2>
+                    <small>Customers needing attention</small>
+                </div>
+
+                <div class="customer-stat-card">
+                    <div class="customer-stat-icon orange">✕</div>
+                    <p>Churned Customers</p>
+                    <h2>964</h2>
+                    <small>18.4% of total customers</small>
+                </div>
+
+            </section>
+
+
+            <!-- CUSTOMER TABLE -->
+            <section class="customer-section">
+
+                <div class="customer-section-header">
+
+                    <div>
+                        <h3>All Customers</h3>
+                        <p>View and manage your customer database.</p>
+                    </div>
+
+                    <button class="add-customer-btn" id="addCustomerBtn">
+                        + Add Customer
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="filter-bar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+
+                        <input type="text" id="searchCustomer" placeholder="Search by name or email...">
+                    </div>
+
+                    <select id="planFilter">
+                        <option value="all">All Plans</option>
+                        <option value="Basic">Basic</option>
+                        <option value="Standard">Standard</option>
+                        <option value="Premium">Premium</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="At Risk">At Risk</option>
+                        <option value="Churned">Churned</option>
+                    </select>
+
+                    <select id="riskFilter">
+                        <option value="all">All Risk Levels</option>
+                        <option value="High">High Risk</option>
+                        <option value="Medium">Medium Risk</option>
+                        <option value="Low">Low Risk</option>
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>CUSTOMER</th>
+                                <th>PLAN</th>
+                                <th>MONTHLY CHARGES</th>
+                                <th>TENURE</th>
+                                <th>CHURN RISK</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customersTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="customer-table-footer">
+                    <span id="resultCount">Showing 0 customers</span>
+                    <span>Customer Intelligence Database</span>
+                </div>
+
+            </section>
+
+
+            <!-- CUSTOMER DETAILS MODAL -->
+            <div class="modal-overlay" id="customerModal">
+
+                <div class="customer-modal">
+
+                    <div class="modal-header">
+                        <div>
+                            <h3>Customer Details</h3>
+                            <p>Complete customer information</p>
+                        </div>
+
+                        <button id="closeModal" class="close-modal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <div id="customerDetails">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADD CUSTOMER MODAL -->
+            <div class="modal-overlay" id="addModal">
+
+                <div class="customer-modal">
+
+                    <div class="modal-header">
+                        <div>
+                            <h3>Add New Customer</h3>
+                            <p>Enter customer information</p>
+                        </div>
+
+                        <button id="closeAddModal" class="close-modal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form id="addCustomerForm">
+
+                        <label>Customer Name</label>
+                        <input type="text" id="newName" required>
+
+                        <label>Email Address</label>
+                        <input type="email" id="newEmail" required>
+
+                        <label>Subscription Plan</label>
+                        <select id="newPlan">
+                            <option value="Basic">Basic</option>
+                            <option value="Standard">Standard</option>
+                            <option value="Premium">Premium</option>
+                        </select>
+
+                        <label>Monthly Charges (₹)</label>
+                        <input type="number" id="newCharges" min="0" required>
+
+                        <label>Tenure (Months)</label>
+                        <input type="number" id="newTenure" min="0" required>
+
+                        <button type="submit" class="add-customer-btn submit-btn">
+                            Save Customer
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <footer>
+                © 2026 ChurnIQ. Customer Intelligence Dashboard.
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="customers.js"></script>
+
+</body>
+
+</html>
